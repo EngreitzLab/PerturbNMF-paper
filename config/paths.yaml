@@ -1,0 +1,12 @@
+# Input paths for the PerturbNMF paper analyses.
+#
+# Everything here lives OUTSIDE this repository, on Oak. Scripts read from these
+# paths and write their outputs into analysis/<name>/figures/ (code/paths.py :: figures_dir).
+#
+# Validate with:  python code/paths.py
+
+# Helen Kang's 2kG TeloHAEC Perturb-seq library (214,449 cells x 17,472 genes), K=60.
+# GPU: PerturbNMF torch-cNMF, tol 1e-8 (e8).
+result_e8gpu: /oak/stanford/groups/engreitz/Users/ymo/Project/Helen_telohaec/Result/073126_2kG_torch_e8_64
+# CPU: sk-cNMF run to convergence (max_NMF_iter 3000).
+result_sk_cpu_converge: /oak/stanford/groups/engreitz/Users/ymo/Project/Helen_telohaec/Result/080726_2kG_sk_60_coverge_recompiled
