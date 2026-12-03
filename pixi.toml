@@ -1,0 +1,54 @@
+[workspace]
+name = "perturbnmf-paper"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+python = "3.12.*"
+# core analysis
+pandas = "*"
+numpy = "*"
+scipy = "*"
+scikit-learn = "*"
+# plotting
+matplotlib = "*"
+seaborn = "*"
+adjusttext = "*"
+# single-cell
+scanpy = ">=1.12.1,<2"
+muon = ">=0.1.7,<0.2"
+anndata = "*"
+h5py = "*"
+# notebooks
+marimo = ">=0.23.1,<0.24"
+nbformat = "*"
+nbclient = "*"
+# config
+pyyaml = "*"
+# fonts, so figures render identically off-cluster
+font-ttf-ubuntu = ">=0.83,<0.84"
+fonts-conda-ecosystem = ">=1,<2"
+mscorefonts = ">=0.0.1,<0.0.2"
+
+[tasks]
+# Assert every path in config/paths.yaml resolves on this machine.
+check-paths = "python code/paths.py"
+
+# R + Bioconductor MAST, to rerun the 2024 program-level MAST test (Schnitzler & Kang) on the
+# matched negative-control null: analysis/crt_vs_utest_calibration/src/crt_run/run_mast_r_matched_null.R
+[feature.mast]
+channels = ["conda-forge", "bioconda"]
+
+# Sherlock's CentOS-7 nodes have glibc 2.17; pixi otherwise assumes >= 2.28 and refuses to install there.
+[feature.mast.system-requirements]
+libc = { family = "glibc", version = "2.17" }
+
+[feature.mast.dependencies]
+r-base = "4.4.*"
+bioconductor-mast = "*"
+"r-data.table" = "*"
+r-optparse = "*"
+"r-r.utils" = "*"
+
+[environments]
+mast = { features = ["mast"], no-default-feature = true }

@@ -1,0 +1,47 @@
+# Figures ARE tracked in this repo (.png/.pdf/.svg under analysis/**/figures/).
+# See docs/decisions/002-migration-from-helen-telohaec.md.
+
+# Large binary analysis outputs — never check in; document the path in data/README.md
+analysis/**/*.h5ad
+analysis/**/*.h5mu
+analysis/**/*.h5
+analysis/**/*.npz
+analysis/**/*.bam
+analysis/**/*.fastq.gz
+analysis/**/*.bed.gz
+
+# Slurm job logs
+*.err
+*.out
+**/logs/
+
+# Raw data files (document paths in data/README.md instead)
+data/*.h5ad
+data/*.h5mu
+data/*.h5
+data/*.bam
+data/*.fastq.gz
+
+# Pixi environment
+.pixi/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# OS
+.DS_Store
+
+# Full DEG tables (multi-GB) — kept on Oak, documented in data/README.md
+analysis/DEG/figures/deg_all.tsv.gz
+analysis/DEG/figures/chunks/
+
+# GO/Enrichr enrichment tables (~16 MB each) — kept on Oak, regenerate from src/
+analysis/**/enrich_*.csv
