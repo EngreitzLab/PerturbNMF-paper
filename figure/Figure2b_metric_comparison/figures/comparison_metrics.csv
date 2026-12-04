@@ -1,0 +1,34 @@
+panel,metric,run,value,placeholder,sel_thresh
+reconstruction,"Reconstruction
+error",CPU2021,58947.00716662268,False,0.2
+variance,"Explained
+variance",CPU2021,0.8853926494272764,False,0.2
+enrichment,"GO term
+enrichment",CPU2021,1703.0,False,0.2
+enrichment,"Gene set
+enrichment",CPU2021,940.0,False,0.2
+regulators,Regulators,CPU2021,147.0,False,0.2
+reconstruction,"Reconstruction
+error",CPU2026,58954.69575470954,False,2.0
+variance,"Explained
+variance",CPU2026,0.8758083007222425,False,2.0
+enrichment,"GO term
+enrichment",CPU2026,1699.0,False,2.0
+enrichment,"Gene set
+enrichment",CPU2026,956.0,False,2.0
+regulators,Regulators,CPU2026,196.0,False,2.0
+reconstruction,"Reconstruction
+error",GPU2026,58953.18626796613,False,2.0
+variance,"Explained
+variance",GPU2026,0.8891684007464418,False,2.0
+enrichment,"GO term
+enrichment",GPU2026,1674.0,False,2.0
+enrichment,"Gene set
+enrichment",GPU2026,943.0,False,2.0
+regulators,Regulators,GPU2026,209.0,False,2.0
+runtime,"Inference
+runtime",CPU2021,,False,0.2
+runtime,"Inference
+runtime",CPU2026,1777.693611111111,False,2.0
+runtime,"Inference
+runtime",GPU2026,29.061666666666667,False,2.0
