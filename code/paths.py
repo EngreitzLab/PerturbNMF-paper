@@ -19,6 +19,7 @@ with open(os.path.join(REPO_ROOT, "config", "paths.yaml")) as fh:
 
 RESULT_E8GPU = _CFG["result_e8gpu"]
 RESULT_SK_CPU_CONVERGE = _CFG["result_sk_cpu_converge"]
+RESULT_2021CPU = _CFG["result_2021cpu"]
 
 
 def figures_dir(analysis_name, *subdirs, create=True):

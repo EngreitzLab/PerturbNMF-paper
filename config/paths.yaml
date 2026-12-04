@@ -10,3 +10,5 @@
 result_e8gpu: /oak/stanford/groups/engreitz/Users/ymo/Project/Helen_telohaec/Result/073126_2kG_torch_e8_64
 # CPU: sk-cNMF run to convergence (max_NMF_iter 3000).
 result_sk_cpu_converge: /oak/stanford/groups/engreitz/Users/ymo/Project/Helen_telohaec/Result/080726_2kG_sk_60_coverge_recompiled
+# CPU 2021: Schnitzler & Kang et al. 2021 cNMF (K=60, dt 0.2), re-staged into PerturbNMF format and re-scored by Stage 2.
+result_2021cpu: /oak/stanford/groups/engreitz/Users/ymo/Project/Helen_telohaec/Result/2021_CPU

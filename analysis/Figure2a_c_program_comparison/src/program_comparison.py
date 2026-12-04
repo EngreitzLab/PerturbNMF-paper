@@ -2,17 +2,19 @@
 # Program-by-program comparison of CPU sk-cNMF (run to convergence, 3000 iter) vs
 # GPU torch-cNMF (tol 1e-8), K=60, both at density threshold 2.0.
 #
-# Rows = GPU programs (fixed order p1..p60), columns = CPU programs. Two metrics, each
-# Hungarian-matched (CPU columns reordered) so the 1:1 best pairing sits on the diagonal:
-#   1. top-300 gene overlap: cell (i, j) = genes shared by the top 300 of GPU program i and CPU program j
-#   2. Pearson r:            cell (i, j) = correlation of the full spectra (17,472 genes)
-# Then a zoom onto selected GPU programs, each paired with its best-matching CPU program.
+# Rows = GPU programs (fixed order p1..p60), columns = CPU programs.
+# Cell (i, j) = genes shared by the top 300 of GPU program i and CPU program j.
+#   1. full 60 x 60, Hungarian-matched (CPU columns reordered) so the 1:1 best pairing is on the diagonal
+#   2. zoom onto selected GPU programs, each paired with its best-matching CPU program (highest
+#      Pearson r of the full spectra; Pearson is used only to pick partners, not plotted)
 #
 # Outputs (figures/):
-#   pearson_matrix.csv, overlap_matrix_top300.csv              full 60 x 60, original order
-#   *_matched.csv, clustermap_*_matched.{png,pdf,svg}          CPU columns reordered by Hungarian matching
-#   matched_partners.csv                                       per GPU program: overlap and Pearson CPU partners
-#   selected/heatmap_*_selected.{png,pdf,svg}, *.csv           zoom onto SELECTED_GPU_PROGRAMS
+#   overlap_matrix_top300.csv                                  full 60 x 60, original order
+#   overlap_matrix_top300_matched.csv,
+#   clustermap_top300_overlap_matched.{png,pdf,svg}            CPU columns reordered by Hungarian matching
+#   selected/overlap_matrix_top300_selected.csv,
+#   selected/selected_pair_summary.csv,
+#   selected/heatmap_top300_overlap_selected.{png,pdf,svg}     zoom onto SELECTED_GPU_PROGRAMS
 
 import os
 import sys
@@ -37,7 +39,7 @@ plt.rcParams["pdf.fonttype"] = 42
 plt.rcParams["ps.fonttype"] = 42
 plt.rcParams["svg.fonttype"] = "none"
 
-ANALYSIS = "program_comparison"
+ANALYSIS = "Figure2a_c_program_comparison"
 K = 60
 DT = "2_0"
 TOP_N = 300
@@ -136,56 +138,38 @@ gpu = align_to(load_spectra(RESULT_E8GPU), cpu)
 print(f"CPU: {cpu.shape[0]} programs x {cpu.shape[1]} genes; GPU: {gpu.shape[0]} x {gpu.shape[1]}")
 
 
-#%% full 60 x 60 comparison, Hungarian-matched
+#%% full 60 x 60 top-300 overlap, Hungarian-matched
 overlap = top_overlap_matrix(gpu, cpu, TOP_N)
-pearson = pearson_matrix(gpu, cpu)
 overlap.to_csv(os.path.join(out_dir, f"overlap_matrix_top{TOP_N}.csv"))
-pearson.to_csv(os.path.join(out_dir, "pearson_matrix.csv"))
 
 overlap_matched = hungarian_match(overlap)
-pearson_matched = hungarian_match(pearson)
 overlap_matched.to_csv(os.path.join(out_dir, f"overlap_matrix_top{TOP_N}_matched.csv"))
-pearson_matched.to_csv(os.path.join(out_dir, "pearson_matrix_matched.csv"))
 diag_ov = np.diag(overlap_matched.values)
-diag_pr = np.diag(pearson_matched.values)
 print(f"top-{TOP_N} overlap diagonal: min {diag_ov.min()}, median {np.median(diag_ov):.0f}, max {diag_ov.max()}")
-print(f"Pearson r diagonal: min {diag_pr.min():.4f}, median {np.median(diag_pr):.4f}, max {diag_pr.max():.4f}")
+hungarian_partner = pd.Series(overlap_matched.columns, index=gpu.index)
 
 note = f"(K={K}, dt 2.0)\nCPU columns reordered (Hungarian) so best match is on the diagonal"
 matched_clustermap(overlap_matched, os.path.join(out_dir, f"clustermap_top{TOP_N}_overlap_matched"),
                    0, TOP_N, f"shared genes (top {TOP_N})",
                    f"Shared top-{TOP_N} genes: {GPU_LABEL} vs {CPU_LABEL} {note}")
-matched_clustermap(pearson_matched, os.path.join(out_dir, "clustermap_pearson_matched"),
-                   -1, 1, "Pearson r", f"Spectra Pearson r: {GPU_LABEL} vs {CPU_LABEL} {note}")
-
-partners = pd.DataFrame({
-    "overlap_partner": overlap_matched.columns,
-    f"top{TOP_N}_overlap": diag_ov,
-    "pearson_partner": pearson_matched.columns,
-    "pearson_r": diag_pr,
-}, index=pd.Index(gpu.index, name="gpu_program"))
-partners["same_partner"] = partners["overlap_partner"] == partners["pearson_partner"]
-partners.to_csv(os.path.join(out_dir, "matched_partners.csv"))
 
 
 #%% zoom onto selected GPU programs (GPU rows, best-match CPU partner columns)
 gpu_rows = [f"p{p}" for p in SELECTED_GPU_PROGRAMS]
+pearson = pearson_matrix(gpu.loc[gpu_rows], cpu)       # only to pick each row's partner
 cpu_cols = [pearson.loc[g].idxmax() for g in gpu_rows]
 
 ov_sel = overlap.loc[gpu_rows, cpu_cols].copy()
-pr_sel = pearson.loc[gpu_rows, cpu_cols].copy()
-for M in (ov_sel, pr_sel):
-    M.index = [f"GPU {g}" for g in gpu_rows]
-    M.columns = [f"CPU {c}" for c in cpu_cols]
+ov_sel.index = [f"GPU {g}" for g in gpu_rows]
+ov_sel.columns = [f"CPU {c}" for c in cpu_cols]
 ov_sel.to_csv(os.path.join(sel_dir, f"overlap_matrix_top{TOP_N}_selected.csv"))
-pr_sel.to_csv(os.path.join(sel_dir, "pearson_matrix_selected.csv"))
 
 pairs = pd.DataFrame({
     "gpu_program": gpu_rows,
     "cpu_partner": cpu_cols,
     f"shared_top{TOP_N}": np.diag(ov_sel.values),
-    "pearson_r": np.diag(pr_sel.values),
-    "hungarian_partner": partners.loc[gpu_rows, "pearson_partner"].values,
+    "pearson_r": [pearson.loc[g, c] for g, c in zip(gpu_rows, cpu_cols)],
+    "hungarian_partner": hungarian_partner.loc[gpu_rows].values,
 })
 pairs.to_csv(os.path.join(sel_dir, "selected_pair_summary.csv"), index=False)
 print(pairs.round(4).to_string(index=False))
@@ -193,7 +177,5 @@ print(pairs.round(4).to_string(index=False))
 note = f"{GPU_LABEL} vs\n{CPU_LABEL} (K={K}, dt 2.0)"
 selected_heatmap(ov_sel, os.path.join(sel_dir, f"heatmap_top{TOP_N}_overlap_selected"), "d", 0, TOP_N,
                  f"shared genes (top {TOP_N})", f"Shared top-{TOP_N} genes, selected programs\n{note}")
-selected_heatmap(pr_sel, os.path.join(sel_dir, "heatmap_pearson_selected"), ".2f", -1, 1,
-                 "Pearson r", f"Spectra Pearson r, selected programs\n{note}")
 
 # %%
