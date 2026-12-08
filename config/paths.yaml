@@ -16,3 +16,17 @@ result_2021cpu: /oak/stanford/groups/engreitz/Users/ymo/Project/Helen_telohaec/R
 benchmarking: /oak/stanford/groups/engreitz/Users/ymo/Project/Helen_telohaec/Benchmarking
 # Shared plotting library (one package per plot); FigureS3 imports Program_matching.
 core_plotting_scripts: /oak/stanford/groups/engreitz/Users/ymo/Core_plotting_Scripts
+
+# ChromBPNet / TF-MoDISco / Fi-NeMo on the TeloHAEC-CRISPRi scE2G pseudobulk (analysis/chrombpnet_telohaec).
+# Placeholders: set the real values in config/paths.local.yaml (gitignored; template paths.local.example.yaml).
+# Root of a pipeline run: the folder holding pipeline/, telohaec/ (dataset config, data, results), results/
+# (motif compendium) and perturbnmf_motif_hits/ (step 12 export), as laid out by analysis/chrombpnet_telohaec/pipeline.
+chrombpnet_telohaec_root: /path/to/chrombpnet_telohaec
+# scE2G predictions of the same pseudobulk (IGVF E2G uniform processing, igvf10 telohaec_crispri, threshold 0.177).
+sce2g_links_telohaec_crispri: /path/to/igvf10_telohaec_crispri_scE2G_multiome_powerlaw_v3_threshold0.177.e2g.tsv.gz
+sce2g_atac_telohaec_crispri: /path/to/telohaec_crispri/ATAC_norm.bw
+# hg38 genome (UCSC chr names) and GENCODE v39 basic annotation.
+genome_fasta_hg38: /path/to/hg38.fa
+gencode_gtf_hg38: /path/to/gencode.v39.basic.annotation.gtf.gz
+# NFIB-knockdown vs negative-control pseudobulk DE (control-cell mean expression is a covariate of the motif tests).
+nfib_pseudobulk_de: /path/to/T1_nfib_vs_negative_control_de.tsv.gz

@@ -1,0 +1,4 @@
+# Repo allowlist for check_no_lab_specific_content.py (format: see the guard's global allowlist).
+# TeloHAEC (telomerase-immortalized human aortic endothelial cells) is the cell line of the paper's
+# Perturb-seq and ChromBPNet data; it names the dataset, not a person, path or unpublished study.
+text: telohaec
