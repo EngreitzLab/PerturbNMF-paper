@@ -1,0 +1,41 @@
+P38 / NFI motif tests (steps 01-03; tables/ and data/ regenerated in this repository, equal to the 2026-12-02 run
+up to floating-point rounding, max relative difference 6e-13)
+Programs: e8GPU K=60 cNMF, density threshold 2.0. Hits: Fi-NeMo hits of positive patterns (pipeline step 12 export).
+
+Summary of findings
+Step 01, motif signal in linked enhancers vs program loading
+- 413,511 gene x hit pairs over scE2G-linked enhancers; 9,330 genes with >= 1 hit; 32 motifs with >= 50 pairs were
+  tested (tables/tested_motifs.tsv).
+- 32 motifs x 60 programs = 1,920 Pearson correlations across 17,472 genes; 900 with FDR < 0.05 (BH over all 1,920
+  tests); 19 of 32 motifs in P38.
+- NFI_1 in P38: r 0.106, FDR 4.1e-43, rank 1 of 32 motifs (Figure 2i).
+Step 02, motif enrichment in the linked enhancers of each program's top 300 genes
+- Carrier-conditional score test (primary): 1,512 program x motif tests with >= 10 carriers in each group; 169 with
+  FDR < 0.05 (BH over all tests), in 36 programs. Sensitivity: >= 5 carriers, 168 of 1,734; >= 20 carriers, 174 of
+  1,210.
+- NFI_1 in P38: AUC 0.660 (204 carriers among the top 300 vs 5,519 among the other genes), FDR 2.2e-13; rank 3 of
+  28 motifs in P38 and program rank 2 of 39 non-technical programs; the same at 5 and 20 carriers (Figure 2j).
+- Presence tests (1,920): 501 with Fisher FDR < 0.05; 43 with FDR < 0.05 after adjusting for the number and total
+  length of linked enhancers and expression (1,508 of 1,920 models converged; the others are NaN and excluded from
+  BH). NFI_1 in P38: Fisher OR 3.05, FDR 6.1e-11; adjusted OR 1.27, FDR 0.66 (not significant).
+Step 03, NFI sites in the top P38 genes and locus data
+- 220 of the top 300 P38 genes have >= 1 NFI_1 site in a linked element, 204 in a linked enhancer.
+- 7 of the top 10 genes have an enhancer NFI site (AEBP1, ADAMTS18, ABI3BP, CRIP1, MAMDC2, RGS5, COL8A1); 53 sites
+  in their locus windows (AEBP1 6, ADAMTS18 10, ABI3BP 3, CRIP1 6, MAMDC2 11, RGS5 6, COL8A1 11), including 2 sites in
+  self-promoter elements (AEBP1, MAMDC2). POSTN, SYCE1L and CAPS2 have no enhancer site (CAPS2 has one promoter site).
+- Sites come from two NFI patterns (cluster_23 and cluster_35); per-site CWMs are oriented to the hit strand.
+  Locus data of all 7 genes are in data/p38/; Figure 2k (AEBP1), S7g (ADAMTS18) and S7h (ABI3BP) are drawn.
+
+Limitations
+- With 17,472 genes, correlations of |r| ~ 0.016 reach FDR < 0.05; effect sizes are small throughout, so the rank and
+  r matter more than significance.
+- Motif signal sums hits across a gene's linked enhancers, so genes with more enhancers have more signal. The adjusted
+  presence test does not support NFI_1 in P38: P38 genes have more and longer linked enhancers, which explains much
+  of the motif enrichment. The score test conditions on carriers but not on enhancer number.
+- 412 presence models did not converge (statsmodels warnings in the log); their tests are missing, not negative.
+- Sites include weak matches and low-importance hits; Fi-NeMo hits are model-derived and do not show NFIB binding.
+- The locus window shows linked elements within 25 kb of the gene body plus every linked element with a site; links
+  outside the window are not drawn.
+
+Next steps
+- Report the adjusted presence result next to the score test.

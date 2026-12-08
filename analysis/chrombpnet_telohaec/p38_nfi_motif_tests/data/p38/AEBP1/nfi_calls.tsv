@@ -1,0 +1,7 @@
+chrom	start	end	strand	motif_label	motif_id	hit_similarity	hit_importance	motif_family	element	element_class	is_self_promoter	sce2g_score	site
+chr7	44072548	44072561	-	NFI_1	cluster_23	0.96	0.284	NFI	chr7:44072271-44072771	genic	False	0.310131690361666	1
+chr7	44073785	44073798	-	NFI_1	cluster_23	0.91	0.147	NFI	chr7:44073513-44074702	genic	False	0.505365016094927	2
+chr7	44088671	44088684	-	NFI_1	cluster_23	0.96	0.366	NFI	chr7:44087825-44089278	intergenic	False	0.42485311399956	3
+chr7	44100627	44100640	-	NFI_1	cluster_35	0.86	0.096	NFI	chr7:44100358-44101425	intergenic	False	0.279711696995071	4
+chr7	44101112	44101125	+	NFI_1	cluster_23	0.91	0.038	NFI	chr7:44100358-44101425	intergenic	False	0.279711696995071	5
+chr7	44104713	44104726	+	NFI_1	cluster_23	0.88	0.024	NFI	chr7:44104099-44106164	promoter	True	0.993463636222488	6

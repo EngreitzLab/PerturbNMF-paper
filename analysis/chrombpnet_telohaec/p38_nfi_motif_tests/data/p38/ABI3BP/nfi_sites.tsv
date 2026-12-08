@@ -1,0 +1,4 @@
+gene	site	site_start	site_end	n_calls	chrom	start	end	strand	motif_label	motif_id	hit_similarity	hit_importance	motif_family	element	element_class	is_self_promoter	sce2g_score	zoom_start	zoom_end	cwm_pattern	site_sequence	exon_overlap_transcripts
+ABI3BP	1	100875340	100875353	1	chr3	100875340	100875353	+	NFI_1	cluster_23	0.95	0.656	NFI	chr3:100875117-100875617	genic	False	0.248581960279743	100875336	100875357	cluster_23	TTGGCTCCTAGCC	
+ABI3BP	2	100875359	100875372	1	chr3	100875359	100875372	-	NFI_1	cluster_23	0.89	0.491	NFI	chr3:100875117-100875617	genic	False	0.248581960279743	100875355	100875376	cluster_23	GGACACGAGCCAG	
+ABI3BP	3	101077793	101077806	1	chr3	101077793	101077806	-	NFI_1	cluster_23	0.84	0.374	NFI	chr3:101077169-101078482	intergenic	False	0.199188754585249	101077789	101077810	cluster_23	GAAATGCTGCCAA	
