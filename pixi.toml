@@ -50,5 +50,22 @@ bioconductor-mast = "*"
 r-optparse = "*"
 "r-r.utils" = "*"
 
+# ChromBPNet motif analyses and their figures (analysis/chrombpnet_telohaec, Figure 2h-k, S7):
+# genomic tracks (bigWig, tabix, FASTA), interval overlaps, logistic models, sequence logos.
+[feature.chrombpnet]
+channels = ["conda-forge", "bioconda"]
+
+[feature.chrombpnet.system-requirements]
+libc = { family = "glibc", version = "2.17" }
+
+[feature.chrombpnet.dependencies]
+pybedtools = ">=0.12,<0.13"
+bedtools = "*"
+pysam = ">=0.23,<0.24"
+pybigwig = "*"
+statsmodels = ">=0.14,<0.15"
+logomaker = ">=0.8,<0.9"
+
 [environments]
 mast = { features = ["mast"], no-default-feature = true }
+chrombpnet = { features = ["chrombpnet"] }
