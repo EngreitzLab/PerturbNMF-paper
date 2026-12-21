@@ -45,3 +45,6 @@ analysis/DEG/figures/chunks/
 
 # GO/Enrichr enrichment tables (~16 MB each) — kept on Oak, regenerate from src/
 analysis/**/enrich_*.csv
+
+# Machine-specific input paths (template: config/paths.local.example.yaml)
+config/paths.local.yaml

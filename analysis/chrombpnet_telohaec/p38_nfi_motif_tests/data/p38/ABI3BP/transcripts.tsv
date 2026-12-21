@@ -1,0 +1,3 @@
+chrom	start	end	strand	gene	transcript_id	canonical
+chr3	100709493	100748964	+	TFG	ENST00000240851	True
+chr3	100749155	100993421	-	ABI3BP	ENST00000471714	True

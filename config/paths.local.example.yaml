@@ -1,0 +1,8 @@
+# Copy to config/paths.local.yaml (gitignored) and fill in the values for this machine.
+# Any key of config/paths.yaml can be overridden; unknown keys are rejected by code/paths.py.
+chrombpnet_telohaec_root: /path/to/chrombpnet_telohaec
+sce2g_links_telohaec_crispri: /path/to/igvf10_telohaec_crispri_scE2G_multiome_powerlaw_v3_threshold0.177.e2g.tsv.gz
+sce2g_atac_telohaec_crispri: /path/to/telohaec_crispri/ATAC_norm.bw
+genome_fasta_hg38: /path/to/hg38.fa
+gencode_gtf_hg38: /path/to/gencode.v39.basic.annotation.gtf.gz
+nfib_pseudobulk_de: /path/to/T1_nfib_vs_negative_control_de.tsv.gz

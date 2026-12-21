@@ -1,17 +1,14 @@
 #!/bin/bash
-#SBATCH --job-name=111126_p38_waterfall
-#SBATCH --output=/oak/stanford/groups/engreitz/Users/ymo/Project/PerturbNMF-paper/figure/Figure2h_p38_regulators_waterfall/src/logs/%j.out
-#SBATCH --error=/oak/stanford/groups/engreitz/Users/ymo/Project/PerturbNMF-paper/figure/Figure2h_p38_regulators_waterfall/src/logs/%j.err
-#SBATCH --partition=engreitz,owners,normal
+#SBATCH --job-name=Figure2h_p38_regulators_waterfall
 #SBATCH --time=00:15:00
-#SBATCH --nodes=1
-#SBATCH --ntasks=1
-#SBATCH --cpus-per-task=4
-#SBATCH --mem=16G
-
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=8G
+#SBATCH --output=%x_%j.out
+# Run from this folder: sbatch run_plot.sbatch (no partition set; export SBATCH_PARTITION=<partition>).
+# Environment: pixi env "chrombpnet" of this repo (pixi.toml).
 set -euo pipefail
-SCRIPT_DIR="/oak/stanford/groups/engreitz/Users/ymo/Project/PerturbNMF-paper/figure/Figure2h_p38_regulators_waterfall/src"
-cd "$SCRIPT_DIR"
-source /oak/stanford/groups/engreitz/Users/ymo/miniforge3/etc/profile.d/conda.sh
-conda activate NMF_Benchmarking
-python "$SCRIPT_DIR/plot_p38_waterfall.py"
+# the script folder when run with bash; under sbatch $0 is a spool copy, so use the submission folder
+here="$(dirname "$(readlink -f "$0")")"
+compgen -G "${here}/plot_*.py" > /dev/null || here="${SLURM_SUBMIT_DIR:?run from the script folder}"
+cd "${here}"
+pixi run -e chrombpnet python plot_p38_regulators_waterfall.py
