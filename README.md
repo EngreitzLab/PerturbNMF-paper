@@ -17,6 +17,7 @@ figure/     one folder per paper figure panel (src/ + figures/)
   FigureS3_program_matching/          S3      program matching by K: CPU vs GPU over CPU seed vs seed (dt 2.0)
 analysis/   supporting analyses that produce data rather than a figure panel
   weissman_speed_benchmarking/        CPU sk-cNMF vs GPU torch-cNMF speed on Weissman K562 gwps (1.99M cells)
+  kosmos_hypothesis_prioritization/   Kosmos prompts and instructions (discovery and comparison stages; Figure 2g)
 code/       shared helpers and path resolution
 config/     external paths and shared parameters
 data/       README documenting where input data lives (no raw data in git)
