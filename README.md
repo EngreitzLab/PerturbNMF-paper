@@ -23,10 +23,9 @@ figure/     one folder per paper figure panel (src/ + figures/)
   FigureS7h_abi3bp_nfi_locus/         S7h     ABI3BP locus, NFI sites
 analysis/   supporting analyses that produce data rather than a figure panel
   weissman_speed_benchmarking/        CPU sk-cNMF vs GPU torch-cNMF speed on Weissman K562 gwps (1.99M cells)
-  chrombpnet_telohaec/                ChromBPNet pipeline on TeloHAEC-CRISPRi (pipeline/) and the P38 / NFI
-                                      motif tests behind Figure 2i-k and S7g-h (p38_nfi_motif_tests/)
-code/       shared helpers and path resolution (code/chrombpnet_telohaec: motif tests, tracks, plots)
-config/     external paths and shared parameters (paths.local.yaml, gitignored, overrides paths.yaml)
+  kosmos_hypothesis_prioritization/   Kosmos prompts and instructions (discovery and comparison stages; Figure 2g)
+code/       shared helpers and path resolution
+config/     external paths and shared parameters
 data/       README documenting where input data lives (no raw data in git)
 docs/       methods notes and decisions
 ```
